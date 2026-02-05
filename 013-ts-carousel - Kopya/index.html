@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Carousel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .carousel {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px
+        }
+
+        .slides {
+            display: flex;
+            transition: transform .5s
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: #fff
+        }
+
+        .slide:nth-child(1) {
+            background: linear-gradient(135deg, #f093fb, #f5576c)
+        }
+
+        .slide:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe, #00f2fe)
+        }
+
+        .slide:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b, #38f9d7)
+        }
+
+        .slide:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a, #fee140)
+        }
+
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, .3);
+            border: none;
+            padding: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 50%
+        }
+
+        .btn.prev {
+            left: 10px
+        }
+
+        .btn.next {
+            right: 10px
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, .5);
+            border-radius: 50%;
+            cursor: pointer
+        }
+
+        .dot.active {
+            background: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div class="carousel">
+        <div class="slides" id="slides">
+            <div class="slide">🎨 Slide 1</div>
+            <div class="slide">🚀 Slide 2</div>
+            <div class="slide">💡 Slide 3</div>
+            <div class="slide">⭐ Slide 4</div>
+        </div>
+        <button class="btn prev" onclick="prev()">❮</button><button class="btn next" onclick="next()">❯</button>
+        <div class="dots" id="dots"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

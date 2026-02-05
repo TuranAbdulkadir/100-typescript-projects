@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>State Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .state {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            white-space: pre
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        input {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #0f3460;
+            color: #fff;
+            flex: 1
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🏪 State Store</h1>
+        <div class="state" id="state"></div>
+        <div class="controls"><button onclick="inc()">+1</button><button onclick="dec()">-1</button><input id="name"
+                placeholder="Name"><button onclick="setName()">Set Name</button><button onclick="reset()">Reset</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

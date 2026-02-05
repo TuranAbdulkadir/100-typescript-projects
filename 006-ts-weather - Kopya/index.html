@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Weather</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .weather {
+            background: rgba(255, 255, 255, .2);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            color: #fff;
+            min-width: 350px
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px
+        }
+
+        button {
+            padding: 15px 25px;
+            background: #fff;
+            color: #0072ff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold
+        }
+
+        .icon {
+            font-size: 80px
+        }
+
+        .temp {
+            font-size: 60px;
+            font-weight: bold
+        }
+
+        .city {
+            font-size: 24px;
+            margin: 10px 0
+        }
+
+        .details {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px
+        }
+
+        .detail {
+            text-align: center
+        }
+
+        .detail span {
+            display: block;
+            font-size: 14px;
+            opacity: .8
+        }
+    </style>
+</head>
+
+<body>
+    <div class="weather">
+        <div class="search"><input type="text" id="city" placeholder="Enter city..."><button
+                onclick="search()">🔍</button></div>
+        <div id="result">
+            <div class="icon">🌤️</div>
+            <div class="temp">22°C</div>
+            <div class="city">London</div>
+            <div class="details">
+                <div class="detail"><b>65%</b><span>Humidity</span></div>
+                <div class="detail"><b>12 km/h</b><span>Wind</span></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Timer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .timer {
+            text-align: center;
+            background: rgba(255, 255, 255, .1);
+            padding: 50px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px)
+        }
+
+        .display {
+            font-size: 80px;
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-family: monospace
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .start {
+            background: #fff;
+            color: #11998e
+        }
+
+        .pause {
+            background: #f39c12;
+            color: #fff
+        }
+
+        .reset {
+            background: #e74c3c;
+            color: #fff
+        }
+
+        button:hover {
+            transform: scale(1.05)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="timer">
+        <div class="display" id="display">00:00:00</div>
+        <div class="buttons">
+            <button class="start" onclick="start()">Start</button>
+            <button class="pause" onclick="pause()">Pause</button>
+            <button class="reset" onclick="reset()">Reset</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gradient Gen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background 1s
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, .9);
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center
+        }
+
+        .colors {
+            display: flex;
+            gap: 15px
+        }
+
+        .colors input {
+            width: 80px;
+            height: 40px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .code {
+            margin-top: 15px;
+            padding: 15px;
+            background: #333;
+            color: #fff;
+            font-family: monospace;
+            border-radius: 8px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <h2>🎨 Gradient Generator</h2>
+        <div class="colors"><input type="color" id="c1" value="#667eea" oninput="update()"><input type="color" id="c2"
+                value="#764ba2" oninput="update()"></div><input type="range" id="angle" min="0" max="360" value="135"
+            oninput="update()"><button onclick="random()">Random</button>
+        <div class="code" id="code" onclick="copy()">Click to copy</div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

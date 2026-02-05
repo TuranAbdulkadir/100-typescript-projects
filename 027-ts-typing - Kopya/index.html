@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Typing Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .container {
+            max-width: 700px;
+            text-align: center
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px
+        }
+
+        .stat {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 100px
+        }
+
+        .stat h3 {
+            color: #888;
+            font-size: 14px
+        }
+
+        .stat span {
+            font-size: 30px;
+            color: #3498db
+        }
+
+        .text {
+            font-size: 24px;
+            line-height: 1.8;
+            background: #16213e;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left
+        }
+
+        input {
+            width: 100%;
+            padding: 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            background: #0f3460;
+            color: #fff
+        }
+
+        .correct {
+            color: #27ae60
+        }
+
+        .wrong {
+            color: #e74c3c
+        }
+
+        .current {
+            background: #3498db;
+            padding: 2px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <h3>WPM</h3><span id="wpm">0</span>
+            </div>
+            <div class="stat">
+                <h3>Accuracy</h3><span id="acc">100%</span>
+            </div>
+            <div class="stat">
+                <h3>Time</h3><span id="time">60s</span>
+            </div>
+        </div>
+        <div class="text" id="text"></div>
+        <input type="text" id="input" placeholder="Start typing..." oninput="check()">
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

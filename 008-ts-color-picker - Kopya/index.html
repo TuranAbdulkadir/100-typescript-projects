@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Color Picker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .picker {
+            text-align: center
+        }
+
+        .preview {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+            transition: background .3s
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, .1);
+            padding: 30px;
+            border-radius: 20px
+        }
+
+        .slider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            color: #fff
+        }
+
+        .slider label {
+            width: 30px
+        }
+
+        input[type="range"] {
+            flex: 1;
+            margin: 0 15px
+        }
+
+        .slider span {
+            width: 40px;
+            text-align: right
+        }
+
+        .values {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px
+        }
+
+        .value {
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: monospace
+        }
+
+        .history {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center
+        }
+
+        .history-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="picker">
+        <div class="preview" id="preview" style="background:#e74c3c"></div>
+        <div class="controls">
+            <div class="slider"><label>R</label><input type="range" id="r" min="0" max="255" value="231"
+                    oninput="update()"><span id="rv">231</span></div>
+            <div class="slider"><label>G</label><input type="range" id="g" min="0" max="255" value="76"
+                    oninput="update()"><span id="gv">76</span></div>
+            <div class="slider"><label>B</label><input type="range" id="b" min="0" max="255" value="60"
+                    oninput="update()"><span id="bv">60</span></div>
+            <div class="values">
+                <div class="value" id="hex" onclick="copyColor(this)">#E74C3C</div>
+                <div class="value" id="rgb" onclick="copyColor(this)">rgb(231,76,60)</div>
+            </div>
+            <div class="history" id="history"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

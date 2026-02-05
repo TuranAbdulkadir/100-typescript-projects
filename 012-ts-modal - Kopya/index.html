@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Modal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            display: none;
+            justify-content: center;
+            align-items: center
+        }
+
+        .overlay.show {
+            display: flex
+        }
+
+        .modal {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            animation: pop .3s
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.8);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .modal h2 {
+            margin-bottom: 15px
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 20px
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 10px
+        }
+
+        .modal-btns button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .confirm {
+            background: #27ae60;
+            color: #fff
+        }
+
+        .cancel {
+            background: #eee
+        }
+    </style>
+</head>
+
+<body>
+    <button class="btn" onclick="openModal()">Open Modal</button>
+    <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+            <h2>🎉 Welcome!</h2>
+            <p>This is a beautiful modal dialog with animations.</p>
+            <div class="modal-btns"><button class="cancel" onclick="closeModal()">Cancel</button><button class="confirm"
+                    onclick="alert('Confirmed!');closeModal()">Confirm</button></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

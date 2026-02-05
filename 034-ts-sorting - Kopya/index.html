@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Visualizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px
+        }
+
+        select {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #16213e;
+            color: #fff
+        }
+
+        .bars {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 300px;
+            gap: 2px
+        }
+
+        .bar {
+            width: 20px;
+            background: #3498db;
+            transition: height .1s
+        }
+
+        .bar.comparing {
+            background: #f39c12
+        }
+
+        .bar.sorted {
+            background: #27ae60
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls"><select id="algo">
+            <option>Bubble Sort</option>
+            <option>Selection Sort</option>
+            <option>Insertion Sort</option>
+        </select><button onclick="generate()">New Array</button><button onclick="sort()">Sort</button></div>
+    <div class="bars" id="bars"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

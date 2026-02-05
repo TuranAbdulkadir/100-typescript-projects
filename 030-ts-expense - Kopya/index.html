@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #f5f6fa;
+            min-height: 100vh;
+            padding: 40px
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px
+        }
+
+        .balance {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .balance h2 {
+            font-size: 40px
+        }
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        .income,
+        .expense {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center
+        }
+
+        .income {
+            background: #27ae60;
+            color: #fff
+        }
+
+        .expense {
+            background: #e74c3c;
+            color: #fff
+        }
+
+        .form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: 2px solid #eee;
+            border-radius: 8px
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px
+        }
+
+        .list {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee
+        }
+
+        .item.income-item {
+            border-left: 4px solid #27ae60
+        }
+
+        .item.expense-item {
+            border-left: 4px solid #e74c3c
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💰 Expense Tracker</h1>
+        <div class="balance">
+            <p>Balance</p>
+            <h2 id="balance">$0.00</h2>
+        </div>
+        <div class="summary">
+            <div class="income">
+                <p>Income</p>
+                <h3 id="income">$0.00</h3>
+            </div>
+            <div class="expense">
+                <p>Expense</p>
+                <h3 id="expenseTotal">$0.00</h3>
+            </div>
+        </div>
+        <div class="form"><input id="desc" placeholder="Description"><input id="amount" type="number"
+                placeholder="Amount"><select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select><button onclick="add()">Add Transaction</button></div>
+        <div class="list" id="list"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

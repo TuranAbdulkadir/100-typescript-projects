@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 40px
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .2)
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 16px
+        }
+
+        button {
+            padding: 15px 25px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        .todo {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px
+        }
+
+        .todo.done {
+            opacity: .5;
+            text-decoration: line-through
+        }
+
+        .todo span {
+            flex: 1
+        }
+
+        .todo button {
+            background: #e74c3c;
+            padding: 8px 15px
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px
+        }
+
+        .filters button {
+            flex: 1;
+            background: #eee;
+            color: #333;
+            padding: 10px
+        }
+
+        .filters button.active {
+            background: #667eea;
+            color: #fff
+        }
+
+        .count {
+            text-align: center;
+            color: #888;
+            margin-top: 15px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 Todo App</h1>
+        <div class="input-row"><input type="text" id="input" placeholder="Add a task..."><button
+                onclick="addTodo()">Add</button></div>
+        <div class="filters">
+            <button class="active" onclick="filter('all')">All</button>
+            <button onclick="filter('active')">Active</button>
+            <button onclick="filter('done')">Done</button>
+        </div>
+        <div id="list"></div>
+        <div class="count" id="count"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

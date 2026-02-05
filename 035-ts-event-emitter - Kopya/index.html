@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Emitter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px
+        }
+
+        input,
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px
+        }
+
+        input {
+            flex: 1;
+            background: #16213e;
+            color: #fff
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            cursor: pointer
+        }
+
+        .log {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 200px;
+            font-family: monospace
+        }
+
+        .entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #0f3460
+        }
+
+        .entry .time {
+            color: #888;
+            font-size: 12px
+        }
+
+        .entry .event {
+            color: #f39c12
+        }
+
+        .entry .data {
+            color: #3498db
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📡 Event Emitter</h1>
+        <div class="controls"><input id="event" placeholder="Event name"><input id="data" placeholder="Data"><button
+                onclick="emit()">Emit</button><button onclick="subscribe()">Subscribe</button></div>
+        <div class="log" id="log"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

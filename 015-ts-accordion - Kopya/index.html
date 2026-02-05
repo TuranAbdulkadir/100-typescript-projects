@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Accordion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 40px
+        }
+
+        .accordion {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .item {
+            background: #fff;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold
+        }
+
+        .header:hover {
+            background: #f8f9fa
+        }
+
+        .header::after {
+            content: '▼';
+            transition: .3s
+        }
+
+        .item.open .header::after {
+            transform: rotate(180deg)
+        }
+
+        .body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .3s;
+            background: #f8f9fa
+        }
+
+        .item.open .body {
+            max-height: 200px
+        }
+
+        .body p {
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="accordion">
+        <div class="item">
+            <div class="header" onclick="toggle(this)">What is TypeScript?</div>
+            <div class="body">
+                <p>TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.</p>
+            </div>
+        </div>
+        <div class="item">
+            <div class="header" onclick="toggle(this)">Why use TypeScript?</div>
+            <div class="body">
+                <p>TypeScript adds optional static typing and class-based OOP to JavaScript.</p>
+            </div>
+        </div>
+        <div class="item">
+            <div class="header" onclick="toggle(this)">How to start?</div>
+            <div class="body">
+                <p>Install TypeScript with npm: npm install -g typescript</p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
