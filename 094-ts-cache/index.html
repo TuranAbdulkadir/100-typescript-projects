@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cache</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px
+        }
+
+        input,
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px
+        }
+
+        input {
+            flex: 1;
+            background: #16213e;
+            color: #fff
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            cursor: pointer
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        .stat {
+            flex: 1;
+            background: #16213e;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center
+        }
+
+        .stat span {
+            font-size: 24px;
+            font-weight: bold
+        }
+
+        .cache {
+            background: #16213e;
+            border-radius: 15px;
+            padding: 20px
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            margin: 8px 0;
+            background: #0f0f1a;
+            border-radius: 8px
+        }
+
+        .hit {
+            color: #27ae60
+        }
+
+        .miss {
+            color: #e74c3c
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💾 LRU Cache</h1>
+        <div class="controls"><input id="key" placeholder="Key"><button onclick="get()">Get</button><input id="val"
+                placeholder="Value"><button onclick="set()">Set</button></div>
+        <div class="stats">
+            <div class="stat"><span id="hits">0</span>
+                <div>Hits</div>
+            </div>
+            <div class="stat"><span id="misses">0</span>
+                <div>Misses</div>
+            </div>
+            <div class="stat"><span id="size">0</span>
+                <div>Size</div>
+            </div>
+        </div>
+        <div class="cache" id="cache"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

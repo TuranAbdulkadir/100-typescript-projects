@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shuffle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .cards {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px
+        }
+
+        .card {
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            transition: .5s
+        }
+
+        button {
+            padding: 15px 40px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎴 Array Shuffle</h1>
+    <div class="cards" id="cards"></div><button onclick="shuffle()">Shuffle!</button>
+    <script src="app.js"></script>
+</body>
+
+</html>

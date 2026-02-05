@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flip Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px
+        }
+
+        .flip-card {
+            width: 200px;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: .6s;
+            transform-style: preserve-3d;
+            position: relative
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg)
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2)
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            transform: rotateY(180deg)
+        }
+
+        .flip-card h2 {
+            font-size: 24px
+        }
+
+        .flip-card p {
+            margin-top: 10px;
+            color: rgba(255, 255, 255, .8)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <h2>🎴 Card 1</h2>
+                <p>Hover me!</p>
+            </div>
+            <div class="flip-card-back">
+                <h2>✨ Back</h2>
+                <p>Secret content</p>
+            </div>
+        </div>
+    </div>
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <h2>🃏 Card 2</h2>
+                <p>Hover me!</p>
+            </div>
+            <div class="flip-card-back">
+                <h2>🎉 Surprise</h2>
+                <p>Hidden info</p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

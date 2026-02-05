@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Regex</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: #16213e;
+            color: #fff;
+            font-family: monospace
+        }
+
+        textarea {
+            height: 150px;
+            resize: none
+        }
+
+        .matches {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 100px
+        }
+
+        .match {
+            display: inline-block;
+            background: #27ae60;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 5px
+        }
+
+        .error {
+            color: #e74c3c
+        }
+
+        .flags {
+            margin-bottom: 15px
+        }
+
+        .flags label {
+            margin-right: 15px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔍 Regex Tester</h1><input id="pattern" placeholder="Enter regex pattern..." oninput="test()">
+        <div class="flags"><label><input type="checkbox" id="g" checked onchange="test()">Global</label><label><input
+                    type="checkbox" id="i" onchange="test()">Case Insensitive</label><label><input type="checkbox"
+                    id="m" onchange="test()">Multiline</label></div><textarea id="text" placeholder="Enter test text..."
+            oninput="test()"></textarea>
+        <div class="matches" id="matches">No matches</div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

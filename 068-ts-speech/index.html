@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Voice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .container {
+            text-align: center;
+            width: 500px
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: #16213e;
+            color: #fff;
+            resize: none
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center
+        }
+
+        button {
+            padding: 15px 25px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        select {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #16213e;
+            color: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔊 Text to Speech</h1><textarea id="text"
+            placeholder="Enter text to speak...">Hello! This is TypeScript speaking.</textarea>
+        <div class="controls"><select id="voice"></select><button onclick="speak()">🔊 Speak</button><button
+                onclick="stop()">⏹️ Stop</button></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

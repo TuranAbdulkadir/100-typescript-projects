@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 20px
+        }
+
+        .editor {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 40px)
+        }
+
+        .panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        h3 {
+            color: #fff;
+            margin-bottom: 10px
+        }
+
+        textarea {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #16213e;
+            color: #fff;
+            font-family: monospace;
+            font-size: 14px;
+            resize: none
+        }
+
+        .preview {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fff;
+            overflow: auto
+        }
+
+        .preview h1,
+        .preview h2,
+        .preview h3 {
+            margin: 15px 0 10px
+        }
+
+        .preview p {
+            margin: 10px 0
+        }
+
+        .preview code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace
+        }
+
+        .preview pre {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto
+        }
+
+        .preview ul,
+        .preview ol {
+            margin-left: 20px
+        }
+
+        .preview blockquote {
+            border-left: 4px solid #3498db;
+            margin: 10px 0;
+            padding-left: 15px;
+            color: #666
+        }
+    </style>
+</head>
+
+<body>
+    <div class="editor">
+        <div class="panel">
+            <h3>Markdown</h3><textarea id="input" oninput="render()">
+# Welcome to Markdown!
+
+This is a **bold** and *italic* text.
+
+## Features
+- Lists
+- Code blocks
+- Blockquotes
+
+\`\`\`
+const code = "highlighted";
+\`\`\`
+
+> This is a quote
+
+[Link](https://example.com)
+    </textarea>
+        </div>
+        <div class="panel">
+            <h3>Preview</h3>
+            <div class="preview" id="preview"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

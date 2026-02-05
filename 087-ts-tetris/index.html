@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tetris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #0f0f1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: system-ui
+        }
+
+        .container {
+            display: flex;
+            gap: 30px
+        }
+
+        .info {
+            color: #fff
+        }
+
+        .info h1 {
+            margin-bottom: 20px
+        }
+
+        .info p {
+            margin: 10px 0
+        }
+
+        canvas {
+            border: 3px solid #3498db
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container"><canvas id="game" width="200" height="400"></canvas>
+        <div class="info">
+            <h1>🧱 Tetris</h1>
+            <p>Score: <span id="score">0</span></p>
+            <p>Level: <span id="level">1</span></p>
+            <p>Use arrow keys to play</p>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

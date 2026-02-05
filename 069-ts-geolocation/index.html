@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Geolocation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .container {
+            text-align: center;
+            width: 400px
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        button {
+            padding: 15px 40px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            margin-bottom: 20px
+        }
+
+        .info {
+            background: #16213e;
+            padding: 25px;
+            border-radius: 15px
+        }
+
+        .info div {
+            margin: 15px 0;
+            font-size: 18px
+        }
+
+        .label {
+            color: #888;
+            font-size: 14px
+        }
+
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📍 Geolocation</h1><button onclick="getLocation()">Get My Location</button>
+        <div class="info">
+            <div><span class="label">Latitude</span>
+                <div class="value" id="lat">--</div>
+            </div>
+            <div><span class="label">Longitude</span>
+                <div class="value" id="lng">--</div>
+            </div>
+            <div><span class="label">Accuracy</span>
+                <div class="value" id="acc">--</div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

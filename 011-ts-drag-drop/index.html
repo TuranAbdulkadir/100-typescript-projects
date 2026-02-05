@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Drag Drop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #74ebd5, #acb6e5);
+            min-height: 100vh;
+            padding: 40px
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center
+        }
+
+        .column {
+            background: rgba(255, 255, 255, .3);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 200px;
+            min-height: 400px
+        }
+
+        .column h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333
+        }
+
+        .item {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: grab;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+            transition: .2s
+        }
+
+        .item:active {
+            cursor: grabbing;
+            transform: scale(1.05)
+        }
+
+        .item.dragging {
+            opacity: .5
+        }
+
+        .column.over {
+            background: rgba(255, 255, 255, .5)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="column" id="todo">
+            <h3>📋 Todo</h3>
+            <div class="item" draggable="true">Task 1</div>
+            <div class="item" draggable="true">Task 2</div>
+            <div class="item" draggable="true">Task 3</div>
+        </div>
+        <div class="column" id="progress">
+            <h3>🔄 Progress</h3>
+        </div>
+        <div class="column" id="done">
+            <h3>✅ Done</h3>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

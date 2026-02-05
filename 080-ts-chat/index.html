@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chat UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #0f0f1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .chat {
+            width: 400px;
+            height: 600px;
+            background: #1a1a2e;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .header {
+            background: #16213e;
+            padding: 20px;
+            color: #fff;
+            font-weight: bold
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto
+        }
+
+        .msg {
+            margin: 10px 0;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 80%
+        }
+
+        .msg.sent {
+            background: #3498db;
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px
+        }
+
+        .msg.received {
+            background: #2d2d44;
+            color: #fff;
+            border-bottom-left-radius: 4px
+        }
+
+        .input-area {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            background: #16213e
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: #0f0f1a;
+            color: #fff
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chat">
+        <div class="header">💬 Chat</div>
+        <div class="messages" id="messages"></div>
+        <div class="input-area"><input id="input" placeholder="Type a message..."
+                onkeypress="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

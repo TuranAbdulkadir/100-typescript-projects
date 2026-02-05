@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>State Machine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .machine {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 400px
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .state {
+            font-size: 60px;
+            margin: 20px 0
+        }
+
+        .label {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #3498db
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        button:disabled {
+            opacity: .3;
+            cursor: not-allowed
+        }
+
+        .history {
+            margin-top: 30px;
+            color: #888;
+            font-size: 14px;
+            max-height: 100px;
+            overflow: auto
+        }
+    </style>
+</head>
+
+<body>
+    <div class="machine">
+        <h1>🔄 State Machine</h1>
+        <div class="state" id="icon">🔴</div>
+        <div class="label" id="label">OFF</div>
+        <div class="actions" id="actions"></div>
+        <div class="history" id="history"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

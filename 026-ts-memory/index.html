@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Memory Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .info {
+            margin-bottom: 20px;
+            font-size: 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            gap: 10px
+        }
+
+        .card {
+            width: 80px;
+            height: 100px;
+            background: #16213e;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .card.flipped,
+        .card.matched {
+            background: #3498db
+        }
+
+        .card:not(.flipped):not(.matched) {
+            color: transparent
+        }
+    </style>
+</head>
+
+<body>
+    <div class="info">Moves: <span id="moves">0</span> | Matched: <span id="matched">0</span>/8</div>
+    <div class="grid" id="grid"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

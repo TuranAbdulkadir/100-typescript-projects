@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .container {
+            width: 400px
+        }
+
+        .slider-group {
+            margin: 30px 0
+        }
+
+        .label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #16213e;
+            border-radius: 4px;
+            outline: none
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #3498db;
+            border-radius: 50%;
+            cursor: pointer
+        }
+
+        .preview {
+            margin-top: 30px;
+            width: 100%;
+            height: 150px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="slider-group">
+            <div class="label"><span>Hue</span><span id="hueVal">180</span></div><input type="range" class="slider"
+                id="hue" min="0" max="360" value="180" oninput="update()">
+        </div>
+        <div class="slider-group">
+            <div class="label"><span>Saturation</span><span id="satVal">70%</span></div><input type="range"
+                class="slider" id="sat" min="0" max="100" value="70" oninput="update()">
+        </div>
+        <div class="slider-group">
+            <div class="label"><span>Lightness</span><span id="lightVal">50%</span></div><input type="range"
+                class="slider" id="light" min="0" max="100" value="50" oninput="update()">
+        </div>
+        <div class="preview" id="preview">HSL Color</div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

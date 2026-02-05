@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tooltip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px
+        }
+
+        .btn {
+            position: relative;
+            padding: 15px 30px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        .tooltip {
+            position: absolute;
+            background: #333;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: .3s;
+            pointer-events: none;
+            z-index: 10
+        }
+
+        .tooltip.show {
+            opacity: 1
+        }
+
+        .tooltip.top {
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%)
+        }
+
+        .tooltip.bottom {
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%)
+        }
+
+        .tooltip.left {
+            right: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%)
+        }
+
+        .tooltip.right {
+            left: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%)
+        }
+    </style>
+</head>
+
+<body>
+    <button class="btn" onmouseenter="show(this,'top')" onmouseleave="hide(this)">Top<span class="tooltip top">Tooltip
+            on top</span></button>
+    <button class="btn" onmouseenter="show(this,'bottom')" onmouseleave="hide(this)">Bottom<span
+            class="tooltip bottom">Tooltip on bottom</span></button>
+    <button class="btn" onmouseenter="show(this,'left')" onmouseleave="hide(this)">Left<span
+            class="tooltip left">Tooltip on left</span></button>
+    <button class="btn" onmouseenter="show(this,'right')" onmouseleave="hide(this)">Right<span
+            class="tooltip right">Tooltip on right</span></button>
+    <script src="app.js"></script>
+</body>
+
+</html>

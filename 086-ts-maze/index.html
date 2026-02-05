@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Maze</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            font-family: system-ui
+        }
+
+        h1 {
+            margin-bottom: 15px
+        }
+
+        canvas {
+            border: 3px solid #3498db;
+            border-radius: 5px
+        }
+
+        p {
+            margin-top: 15px;
+            color: #888
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🏃 Maze Runner</h1><canvas id="game" width="400" height="400"></canvas>
+    <p>Use arrow keys to reach the green exit!</p>
+    <script src="app.js"></script>
+</body>
+
+</html>

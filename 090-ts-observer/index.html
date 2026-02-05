@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Observer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .publisher {
+            background: #16213e;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px
+        }
+
+        .publisher input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            margin-bottom: 15px
+        }
+
+        .publisher button {
+            padding: 12px 25px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .subscribers {
+            display: flex;
+            gap: 15px
+        }
+
+        .subscriber {
+            flex: 1;
+            background: #16213e;
+            padding: 20px;
+            border-radius: 15px
+        }
+
+        .subscriber h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .subscriber .log {
+            background: #0f0f1a;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 150px;
+            max-height: 200px;
+            overflow: auto
+        }
+
+        .subscriber .log div {
+            padding: 5px 0;
+            border-bottom: 1px solid #1a1a2e
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>👁️ Observer Pattern</h1>
+        <div class="publisher"><input id="message" placeholder="Enter message to publish..."><button
+                onclick="publish()">📢 Publish</button></div>
+        <div class="subscribers">
+            <div class="subscriber">
+                <h3>📱 Mobile</h3>
+                <div class="log" id="mobile"></div>
+            </div>
+            <div class="subscriber">
+                <h3>💻 Desktop</h3>
+                <div class="log" id="desktop"></div>
+            </div>
+            <div class="subscriber">
+                <h3>📧 Email</h3>
+                <div class="log" id="email"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

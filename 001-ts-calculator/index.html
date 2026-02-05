@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .calc {
+            background: #0f0f1a;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .5)
+        }
+
+        .display {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+            margin-bottom: 15px;
+            min-width: 280px
+        }
+
+        .display .expr {
+            color: #888;
+            font-size: 14px;
+            min-height: 20px
+        }
+
+        .display .result {
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px
+        }
+
+        button {
+            padding: 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .num {
+            background: #2d2d44;
+            color: #fff
+        }
+
+        .op {
+            background: #4a3f6b;
+            color: #fff
+        }
+
+        .eq {
+            background: #e74c3c;
+            color: #fff
+        }
+
+        .clear {
+            background: #3498db;
+            color: #fff
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calc">
+        <div class="display">
+            <div class="expr" id="expr"></div>
+            <div class="result" id="result">0</div>
+        </div>
+        <div class="buttons">
+            <button class="clear" onclick="clear_()">C</button>
+            <button class="op" onclick="input('(')">(</button>
+            <button class="op" onclick="input(')')">)</button>
+            <button class="op" onclick="input('/')">÷</button>
+            <button class="num" onclick="input('7')">7</button>
+            <button class="num" onclick="input('8')">8</button>
+            <button class="num" onclick="input('9')">9</button>
+            <button class="op" onclick="input('*')">×</button>
+            <button class="num" onclick="input('4')">4</button>
+            <button class="num" onclick="input('5')">5</button>
+            <button class="num" onclick="input('6')">6</button>
+            <button class="op" onclick="input('-')">−</button>
+            <button class="num" onclick="input('1')">1</button>
+            <button class="num" onclick="input('2')">2</button>
+            <button class="num" onclick="input('3')">3</button>
+            <button class="op" onclick="input('+')">+</button>
+            <button class="num" onclick="input('0')">0</button>
+            <button class="num" onclick="input('.')">.</button>
+            <button class="op" onclick="del()">⌫</button>
+            <button class="eq" onclick="calc()">=</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

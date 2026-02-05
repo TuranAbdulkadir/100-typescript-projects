@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kanban</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px
+        }
+
+        .board {
+            display: flex;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto
+        }
+
+        .column {
+            flex: 1;
+            background: #16213e;
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 500px
+        }
+
+        .column h2 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 18px
+        }
+
+        .add {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, .1);
+            border: 2px dashed #333;
+            border-radius: 8px;
+            color: #888;
+            cursor: pointer;
+            margin-bottom: 15px
+        }
+
+        .task {
+            background: #0f0f1a;
+            padding: 15px;
+            border-radius: 10px;
+            color: #fff;
+            margin-bottom: 10px;
+            cursor: grab
+        }
+
+        .task:active {
+            cursor: grabbing
+        }
+
+        .task .title {
+            font-weight: bold;
+            margin-bottom: 5px
+        }
+
+        .task .desc {
+            font-size: 14px;
+            color: #888
+        }
+    </style>
+</head>
+
+<body>
+    <div class="board">
+        <div class="column" data-status="todo">
+            <h2>📋 To Do</h2><button class="add" onclick="add('todo')">+ Add Task</button>
+            <div class="tasks" id="todo"></div>
+        </div>
+        <div class="column" data-status="progress">
+            <h2>🔄 In Progress</h2><button class="add" onclick="add('progress')">+ Add Task</button>
+            <div class="tasks" id="progress"></div>
+        </div>
+        <div class="column" data-status="done">
+            <h2>✅ Done</h2><button class="add" onclick="add('done')">+ Add Task</button>
+            <div class="tasks" id="done"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

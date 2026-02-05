@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Undo/Redo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            padding: 40px;
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        button:disabled {
+            opacity: .3
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #16213e;
+            color: #fff;
+            font-size: 18px
+        }
+
+        .items {
+            background: #16213e;
+            border-radius: 15px;
+            padding: 20px
+        }
+
+        .item {
+            padding: 15px;
+            margin: 8px 0;
+            background: #0f0f1a;
+            border-radius: 8px
+        }
+
+        .stacks {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px
+        }
+
+        .stack {
+            flex: 1;
+            background: rgba(255, 255, 255, .05);
+            padding: 15px;
+            border-radius: 10px
+        }
+
+        .stack h3 {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #888
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>↩️ Undo/Redo Stack</h1>
+        <div class="controls"><button onclick="undo()" id="undoBtn">↩️ Undo</button><button onclick="redo()"
+                id="redoBtn">↪️ Redo</button></div>
+        <div class="input-group"><input id="input" placeholder="Add item..."><button onclick="add()">Add</button></div>
+        <div class="items" id="items"></div>
+        <div class="stacks">
+            <div class="stack">
+                <h3>Undo Stack</h3>
+                <div id="undoStack"></div>
+            </div>
+            <div class="stack">
+                <h3>Redo Stack</h3>
+                <div id="redoStack"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

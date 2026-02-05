@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Typing Effect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: monospace;
+            background: #0f0f1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #0f0
+        }
+
+        .container {
+            text-align: center
+        }
+
+        .text {
+            font-size: 32px;
+            min-height: 50px
+        }
+
+        .cursor {
+            animation: blink 1s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1
+            }
+
+            51%,
+            100% {
+                opacity: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="text"><span id="text"></span><span class="cursor">|</span></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

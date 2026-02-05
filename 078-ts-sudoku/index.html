@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sudoku</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        h1 {
+            margin-bottom: 15px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(9, 40px);
+            gap: 2px;
+            background: #fff;
+            padding: 2px;
+            border-radius: 5px
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ccc;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold
+        }
+
+        .cell:nth-child(3n) {
+            border-right: 2px solid #000
+        }
+
+        .cell:nth-child(n+19):nth-child(-n+27),
+        .cell:nth-child(n+46):nth-child(-n+54) {
+            border-bottom: 2px solid #000
+        }
+
+        .fixed {
+            background: #e0e0e0;
+            color: #333
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔢 Sudoku</h1>
+    <div class="grid" id="grid"></div><button onclick="check()">Check Solution</button><button onclick="init()">New
+        Game</button>
+    <script src="app.js"></script>
+</body>
+
+</html>

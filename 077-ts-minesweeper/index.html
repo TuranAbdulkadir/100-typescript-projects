@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minesweeper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        h1 {
+            margin-bottom: 15px
+        }
+
+        .info {
+            margin-bottom: 15px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 35px);
+            gap: 2px
+        }
+
+        .cell {
+            width: 35px;
+            height: 35px;
+            background: #3498db;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px
+        }
+
+        .cell.revealed {
+            background: #16213e
+        }
+
+        .cell.mine {
+            background: #e74c3c
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <h1>💣 Minesweeper</h1>
+    <div class="info">Mines: <span id="mines">10</span></div>
+    <div class="grid" id="grid"></div><button onclick="init()">New Game</button>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stopwatch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff
+        }
+
+        .display {
+            font-size: 80px;
+            font-family: monospace;
+            margin-bottom: 30px
+        }
+
+        .ms {
+            font-size: 40px;
+            color: #f39c12
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .start {
+            background: #27ae60;
+            color: #fff
+        }
+
+        .pause {
+            background: #f39c12;
+            color: #fff
+        }
+
+        .reset {
+            background: #e74c3c;
+            color: #fff
+        }
+
+        .lap {
+            background: #3498db;
+            color: #fff
+        }
+
+        .laps {
+            margin-top: 30px;
+            max-height: 200px;
+            overflow: auto
+        }
+
+        .laps div {
+            background: #16213e;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="display"><span id="time">00:00</span><span class="ms" id="ms">.00</span></div>
+    <div class="buttons"><button class="start" onclick="start()">Start</button><button class="pause"
+            onclick="pause()">Pause</button><button class="lap" onclick="lap()">Lap</button><button class="reset"
+            onclick="reset()">Reset</button></div>
+    <div class="laps" id="laps"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

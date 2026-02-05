@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .calendar {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #fff
+        }
+
+        .header h2 {
+            font-size: 20px
+        }
+
+        .header button {
+            background: #3498db;
+            border: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 10px
+        }
+
+        .day-name {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            padding: 10px 0
+        }
+
+        .date {
+            text-align: center;
+            padding: 10px;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .date:hover {
+            background: #3498db
+        }
+
+        .date.today {
+            background: #e74c3c
+        }
+
+        .date.other {
+            color: #444
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calendar">
+        <div class="header"><button onclick="prev()">◀</button>
+            <h2 id="monthYear"></h2><button onclick="next()">▶</button>
+        </div>
+        <div class="days">
+            <div class="day-name">Sun</div>
+            <div class="day-name">Mon</div>
+            <div class="day-name">Tue</div>
+            <div class="day-name">Wed</div>
+            <div class="day-name">Thu</div>
+            <div class="day-name">Fri</div>
+            <div class="day-name">Sat</div>
+        </div>
+        <div class="days" id="dates"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

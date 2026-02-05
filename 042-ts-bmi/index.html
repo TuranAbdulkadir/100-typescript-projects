@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>BMI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: system-ui;
+            background: #27ae60;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .calc {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center
+        }
+
+        h1 {
+            margin-bottom: 20px
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 18px
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 40px;
+            font-weight: bold
+        }
+
+        .category {
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calc">
+        <h1>⚖️ BMI Calculator</h1><input type="number" id="weight" placeholder="Weight (kg)"><input type="number"
+            id="height" placeholder="Height (cm)"><button onclick="calc()">Calculate</button>
+        <div class="result" id="result"></div>
+        <div class="category" id="category"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
